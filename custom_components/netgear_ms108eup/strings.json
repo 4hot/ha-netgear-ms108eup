@@ -1,0 +1,273 @@
+{
+  "title": "NETGEAR MS108EUP; GS108Tv3",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Select the switch model",
+        "data": {
+          "model": "Model"
+        }
+      },
+      "ms108eup": {
+        "title": "Connect to the switch",
+        "description": "Enter the local management address of the MS108EUP running firmware 1.0.2.9. Include http:// if the switch uses HTTP. A bare host uses HTTPS.",
+        "data": {
+          "host": "Switch address",
+          "verify_ssl": "Verify the HTTPS certificate",
+          "password": "Switch password"
+        }
+      },
+      "gs108tv3": {
+        "title": "Connect to the GS108Tv3",
+        "description": "Enter the switch hostname or IP address and an SNMPv2c community with read access. The default UDP port is 161.",
+        "data": {
+          "host": "Hostname or IP address",
+          "port": "UDP port",
+          "community": "SNMPv2c community"
+        }
+      },
+      "reconfigure": {
+        "title": "Change the switch connection",
+        "description": "Enter the new address or certificate setting. Leave the password blank to keep the current one.",
+        "data": {
+          "host": "Switch address",
+          "verify_ssl": "Verify the HTTPS certificate",
+          "password": "Switch password"
+        }
+      },
+      "gs_reconfigure": {
+        "title": "Change the SNMP connection",
+        "description": "Leave the community blank to keep the current value.",
+        "data": {
+          "host": "Hostname or IP address",
+          "port": "UDP port",
+          "community": "SNMPv2c community"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Update the switch password",
+        "description": "Enter the current local management password for the switch.",
+        "data": {
+          "password": "Switch password"
+        }
+      },
+      "gs_reauth_confirm": {
+        "title": "Update SNMP credentials",
+        "description": "Enter the current SNMPv2c read community for this switch.",
+        "data": {
+          "community": "SNMPv2c community"
+        }
+      }
+    },
+    "error": {
+      "invalid_host": "Enter a host or an HTTP(S) address without a path, username or password.",
+      "cannot_connect": "Could not read the switch. Check the address, HTTP or HTTPS, and certificate settings.",
+      "invalid_auth": "The switch rejected the password.",
+      "session_conflict": "The switch has reached its session limit. Close an open management session or wait for it to expire, then try again.",
+      "unsupported_device": "This integration supports the NETGEAR MS108EUP with firmware 1.0.2.9.",
+      "unsupported_data": "The dashboard returned an unrecognized page. Check the switch model, firmware and interface language.",
+      "invalid_snmp_host": "Enter a hostname or IP address. Enter the UDP port in its own field.",
+      "missing_community": "Enter an SNMP community with read access.",
+      "snmp_connection": "No usable SNMP response. Check the address, UDP port, community and SNMP access for Home Assistant.",
+      "wrong_snmp_model": "The SNMP agent did not identify itself as a NETGEAR GS108Tv3.",
+      "snmp_data": "The switch returned an unsupported SNMP interface table."
+    },
+    "abort": {
+      "already_configured": "This switch is already configured.",
+      "already_in_progress": "Setup is already in progress for this switch.",
+      "reauth_successful": "The switch credentials were updated.",
+      "reconfigure_successful": "The switch connection is configured.",
+      "wrong_device": "This address identifies a different switch."
+    }
+  },
+  "entity": {
+    "switch": {
+      "switch_port_leds": {
+        "name": "Port LEDs"
+      },
+      "switch_power_led": {
+        "name": "Power LED"
+      }
+    },
+    "sensor": {
+      "device_firmware": {
+        "name": "Firmware version"
+      },
+      "switch_links_up": {
+        "name": "Connected ports"
+      },
+      "switch_rx_mbit_s": {
+        "name": "Total receive rate"
+      },
+      "switch_tx_mbit_s": {
+        "name": "Total transmit rate"
+      },
+      "switch_poe_power_w": {
+        "name": "Total PoE power"
+      },
+      "switch_uptime_s": {
+        "name": "Uptime"
+      },
+      "read_dashboard": {
+        "name": "Port status page",
+        "state": {
+          "accepted": "OK",
+          "invalid": "Unexpected page format",
+          "no_response": "No response",
+          "unsupported": "Unsupported"
+        }
+      },
+      "read_counters": {
+        "name": "Traffic counters page",
+        "state": {
+          "accepted": "OK",
+          "invalid": "Unexpected page format",
+          "no_response": "No response",
+          "unsupported": "Unsupported"
+        }
+      },
+      "read_poe_config": {
+        "name": "PoE settings page",
+        "state": {
+          "accepted": "OK",
+          "invalid": "Unexpected page format",
+          "no_response": "No response",
+          "unsupported": "Unsupported"
+        }
+      },
+      "read_poe_status": {
+        "name": "PoE status page",
+        "state": {
+          "accepted": "OK",
+          "invalid": "Unexpected page format",
+          "no_response": "No response",
+          "unsupported": "Unsupported"
+        }
+      },
+      "port_speed_mbit_s": {
+        "name": "Port {port} link speed"
+      },
+      "port_duplex": {
+        "name": "Port {port} duplex mode",
+        "state": {
+          "full": "Full duplex",
+          "half": "Half duplex"
+        }
+      },
+      "port_configured_speed": {
+        "name": "Port {port} configured speed"
+      },
+      "port_ingress_limit": {
+        "name": "Port {port} ingress rate limit"
+      },
+      "port_egress_limit": {
+        "name": "Port {port} egress rate limit"
+      },
+      "port_rx_bytes": {
+        "name": "Port {port} received bytes"
+      },
+      "port_tx_bytes": {
+        "name": "Port {port} transmitted bytes"
+      },
+      "port_crc_packets": {
+        "name": "Port {port} CRC errors"
+      },
+      "port_rx_mbit_s": {
+        "name": "Port {port} receive rate"
+      },
+      "port_tx_mbit_s": {
+        "name": "Port {port} transmit rate"
+      },
+      "port_crc_delta": {
+        "name": "Port {port} CRC errors since last poll"
+      },
+      "port_poe_delivery": {
+        "name": "Port {port} PoE delivery status",
+        "state": {
+          "delivering": "Delivering power",
+          "searching": "Searching for device"
+        }
+      },
+      "port_poe_power_w": {
+        "name": "Port {port} PoE power"
+      },
+      "port_poe_voltage_v": {
+        "name": "Port {port} PoE voltage"
+      },
+      "port_poe_current_a": {
+        "name": "Port {port} PoE current"
+      },
+      "port_poe_temperature_c": {
+        "name": "Port {port} PoE temperature"
+      },
+      "port_poe_fault": {
+        "name": "Port {port} PoE fault",
+        "state": {
+          "none": "No fault",
+          "mps_absent": "Maintain power signature absent",
+          "short": "Short circuit",
+          "overload": "Overload",
+          "power_denied": "Power denied",
+          "startup_failure": "Startup failure",
+          "over_voltage": "Overvoltage",
+          "under_voltage": "Undervoltage",
+          "thermal_shutdown": "Thermal shutdown"
+        }
+      },
+      "port_poe_class": {
+        "name": "Port {port} PoE class"
+      },
+      "port_poe_mode": {
+        "name": "Port {port} PoE mode"
+      },
+      "port_poe_priority": {
+        "name": "Port {port} PoE priority",
+        "state": {
+          "low": "Low",
+          "high": "High",
+          "critical": "Critical"
+        }
+      },
+      "port_poe_limit_type": {
+        "name": "Port {port} PoE power limit mode",
+        "state": {
+          "none": "No limit",
+          "class": "By device class",
+          "user": "User-defined"
+        }
+      },
+      "port_poe_limit_w": {
+        "name": "Port {port} PoE power limit"
+      },
+      "port_poe_detection": {
+        "name": "Port {port} PoE detection mode"
+      }
+    },
+    "binary_sensor": {
+      "port_link": {
+        "name": "Port {port} link"
+      },
+      "port_poe_admin": {
+        "name": "Port {port} PoE enabled"
+      },
+      "port_flow_control": {
+        "name": "Port {port} flow control"
+      },
+      "port_poe_long_detection": {
+        "name": "Port {port} PoE long detection"
+      },
+      "switch_uninterrupted_poe": {
+        "name": "Uninterrupted PoE"
+      },
+      "switch_dhcp": {
+        "name": "DHCP enabled"
+      },
+      "switch_port_leds": {
+        "name": "Port LEDs enabled"
+      },
+      "switch_power_led": {
+        "name": "Power LED enabled"
+      }
+    }
+  }
+}

@@ -1,0 +1,273 @@
+{
+  "title": "NETGEAR MS108EUP; GS108Tv3",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Wybierz model przełącznika",
+        "data": {
+          "model": "Model"
+        }
+      },
+      "ms108eup": {
+        "title": "Połącz z przełącznikiem",
+        "description": "Podaj lokalny adres MS108EUP z oprogramowaniem 1.0.2.9. Jeśli przełącznik używa HTTP, dodaj http:// na początku adresu. Sama nazwa hosta oznacza HTTPS.",
+        "data": {
+          "host": "Adres przełącznika",
+          "verify_ssl": "Weryfikuj certyfikat HTTPS",
+          "password": "Hasło przełącznika"
+        }
+      },
+      "gs108tv3": {
+        "title": "Połącz z GS108Tv3",
+        "description": "Podaj nazwę hosta lub adres IP przełącznika oraz nazwę społeczności SNMPv2c z prawem odczytu. Domyślny port UDP to 161.",
+        "data": {
+          "host": "Nazwa hosta lub adres IP",
+          "port": "Port UDP",
+          "community": "Nazwa społeczności SNMPv2c"
+        }
+      },
+      "reconfigure": {
+        "title": "Zmień ustawienia połączenia",
+        "description": "Zmień adres lub ustawienie weryfikacji certyfikatu. Pozostaw puste pole hasła, aby zachować obecne hasło.",
+        "data": {
+          "host": "Adres przełącznika",
+          "verify_ssl": "Weryfikuj certyfikat HTTPS",
+          "password": "Hasło przełącznika"
+        }
+      },
+      "gs_reconfigure": {
+        "title": "Zmień ustawienia połączenia SNMP",
+        "description": "Pozostaw puste pole nazwy społeczności, aby zachować obecną wartość.",
+        "data": {
+          "host": "Nazwa hosta lub adres IP",
+          "port": "Port UDP",
+          "community": "Nazwa społeczności SNMPv2c"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Zaktualizuj hasło",
+        "description": "Podaj aktualne hasło do panelu przełącznika.",
+        "data": {
+          "password": "Hasło przełącznika"
+        }
+      },
+      "gs_reauth_confirm": {
+        "title": "Zaktualizuj dane dostępowe SNMP",
+        "description": "Podaj aktualną nazwę społeczności SNMPv2c z prawem odczytu dla tego przełącznika.",
+        "data": {
+          "community": "Nazwa społeczności SNMPv2c"
+        }
+      }
+    },
+    "error": {
+      "invalid_host": "Podaj nazwę hosta lub adres HTTP(S) bez ścieżki, nazwy użytkownika i hasła.",
+      "cannot_connect": "Nie można odczytać danych. Sprawdź adres, protokół HTTP lub HTTPS i ustawienia certyfikatu.",
+      "invalid_auth": "Przełącznik odrzucił hasło.",
+      "session_conflict": "Osiągnięto limit sesji. Zakończ otwartą sesję lub poczekaj na jej wygaśnięcie i spróbuj ponownie.",
+      "unsupported_device": "Integracja obsługuje NETGEAR MS108EUP z oprogramowaniem 1.0.2.9.",
+      "unsupported_data": "Nie rozpoznano strony urządzenia. Sprawdź model, wersję oprogramowania i język interfejsu.",
+      "invalid_snmp_host": "Podaj nazwę hosta lub adres IP. Port UDP wpisz w osobnym polu.",
+      "missing_community": "Podaj nazwę społeczności SNMP z prawem odczytu.",
+      "snmp_connection": "Nie udało się uzyskać odpowiedzi SNMP. Sprawdź adres, port UDP, nazwę społeczności i dostęp SNMP z Home Assistant.",
+      "wrong_snmp_model": "Agent SNMP nie potwierdził modelu NETGEAR GS108Tv3.",
+      "snmp_data": "Przełącznik zwrócił tabelę interfejsów SNMP w nieobsługiwanym formacie."
+    },
+    "abort": {
+      "already_configured": "Ten przełącznik został już dodany.",
+      "already_in_progress": "Konfiguracja tego przełącznika już trwa.",
+      "reauth_successful": "Dane dostępowe do przełącznika zostały zaktualizowane.",
+      "reconfigure_successful": "Połączenie z przełącznikiem jest skonfigurowane.",
+      "wrong_device": "Pod tym adresem odpowiada inny przełącznik."
+    }
+  },
+  "entity": {
+    "switch": {
+      "switch_port_leds": {
+        "name": "Diody LED portów"
+      },
+      "switch_power_led": {
+        "name": "Dioda LED zasilania"
+      }
+    },
+    "sensor": {
+      "device_firmware": {
+        "name": "Wersja oprogramowania"
+      },
+      "switch_links_up": {
+        "name": "Połączone porty"
+      },
+      "switch_rx_mbit_s": {
+        "name": "Łączna prędkość odbioru"
+      },
+      "switch_tx_mbit_s": {
+        "name": "Łączna prędkość wysyłania"
+      },
+      "switch_poe_power_w": {
+        "name": "Łączna moc PoE"
+      },
+      "switch_uptime_s": {
+        "name": "Czas pracy"
+      },
+      "read_dashboard": {
+        "name": "Odczyt stanu portów",
+        "state": {
+          "accepted": "Prawidłowy",
+          "invalid": "Nieoczekiwany format strony",
+          "no_response": "Brak odpowiedzi",
+          "unsupported": "Nieobsługiwane"
+        }
+      },
+      "read_counters": {
+        "name": "Odczyt liczników ruchu",
+        "state": {
+          "accepted": "Prawidłowy",
+          "invalid": "Nieoczekiwany format strony",
+          "no_response": "Brak odpowiedzi",
+          "unsupported": "Nieobsługiwane"
+        }
+      },
+      "read_poe_config": {
+        "name": "Odczyt ustawień PoE",
+        "state": {
+          "accepted": "Prawidłowy",
+          "invalid": "Nieoczekiwany format strony",
+          "no_response": "Brak odpowiedzi",
+          "unsupported": "Nieobsługiwane"
+        }
+      },
+      "read_poe_status": {
+        "name": "Odczyt stanu PoE",
+        "state": {
+          "accepted": "Prawidłowy",
+          "invalid": "Nieoczekiwany format strony",
+          "no_response": "Brak odpowiedzi",
+          "unsupported": "Nieobsługiwane"
+        }
+      },
+      "port_speed_mbit_s": {
+        "name": "Port {port} · Prędkość łącza"
+      },
+      "port_duplex": {
+        "name": "Port {port} · Tryb dupleksu",
+        "state": {
+          "full": "Pełny dupleks",
+          "half": "Półdupleks"
+        }
+      },
+      "port_configured_speed": {
+        "name": "Port {port} · Ustawiona prędkość"
+      },
+      "port_ingress_limit": {
+        "name": "Port {port} · Limit prędkości odbioru"
+      },
+      "port_egress_limit": {
+        "name": "Port {port} · Limit prędkości wysyłania"
+      },
+      "port_rx_bytes": {
+        "name": "Port {port} · Odebrane bajty"
+      },
+      "port_tx_bytes": {
+        "name": "Port {port} · Wysłane bajty"
+      },
+      "port_crc_packets": {
+        "name": "Port {port} · Błędy CRC"
+      },
+      "port_rx_mbit_s": {
+        "name": "Port {port} · Prędkość odbioru"
+      },
+      "port_tx_mbit_s": {
+        "name": "Port {port} · Prędkość wysyłania"
+      },
+      "port_crc_delta": {
+        "name": "Port {port} · Błędy CRC od ostatniego odczytu"
+      },
+      "port_poe_delivery": {
+        "name": "Port {port} · Stan zasilania PoE",
+        "state": {
+          "delivering": "Zasilanie aktywne",
+          "searching": "Wyszukiwanie urządzenia"
+        }
+      },
+      "port_poe_power_w": {
+        "name": "Port {port} · Moc PoE"
+      },
+      "port_poe_voltage_v": {
+        "name": "Port {port} · Napięcie PoE"
+      },
+      "port_poe_current_a": {
+        "name": "Port {port} · Natężenie prądu PoE"
+      },
+      "port_poe_temperature_c": {
+        "name": "Port {port} · Temperatura PoE"
+      },
+      "port_poe_fault": {
+        "name": "Port {port} · Błąd PoE",
+        "state": {
+          "none": "Brak błędów",
+          "mps_absent": "Brak sygnatury podtrzymania zasilania",
+          "short": "Zwarcie",
+          "overload": "Przeciążenie",
+          "power_denied": "Odmowa zasilania",
+          "startup_failure": "Błąd uruchomienia",
+          "over_voltage": "Zbyt wysokie napięcie",
+          "under_voltage": "Zbyt niskie napięcie",
+          "thermal_shutdown": "Wyłączenie z powodu przegrzania"
+        }
+      },
+      "port_poe_class": {
+        "name": "Port {port} · Klasa PoE"
+      },
+      "port_poe_mode": {
+        "name": "Port {port} · Tryb PoE"
+      },
+      "port_poe_priority": {
+        "name": "Port {port} · Priorytet PoE",
+        "state": {
+          "low": "Niski",
+          "high": "Wysoki",
+          "critical": "Krytyczny"
+        }
+      },
+      "port_poe_limit_type": {
+        "name": "Port {port} · Tryb ograniczenia mocy PoE",
+        "state": {
+          "none": "Bez limitu",
+          "class": "Według klasy urządzenia",
+          "user": "Ustawiony ręcznie"
+        }
+      },
+      "port_poe_limit_w": {
+        "name": "Port {port} · Limit mocy PoE"
+      },
+      "port_poe_detection": {
+        "name": "Port {port} · Tryb wykrywania PoE"
+      }
+    },
+    "binary_sensor": {
+      "port_link": {
+        "name": "Port {port} · Połączenie"
+      },
+      "port_poe_admin": {
+        "name": "Port {port} · PoE włączone"
+      },
+      "port_flow_control": {
+        "name": "Port {port} · Sterowanie przepływem"
+      },
+      "port_poe_long_detection": {
+        "name": "Port {port} · Wydłużone wykrywanie PoE"
+      },
+      "switch_uninterrupted_poe": {
+        "name": "Ciągłe zasilanie PoE"
+      },
+      "switch_dhcp": {
+        "name": "DHCP włączone"
+      },
+      "switch_port_leds": {
+        "name": "Wskaźniki portów włączone"
+      },
+      "switch_power_led": {
+        "name": "Wskaźnik zasilania włączony"
+      }
+    }
+  }
+}

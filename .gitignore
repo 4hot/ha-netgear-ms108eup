@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.tools/
+.python/
+.uv-cache/
+reports/
+dist/
+.homelab-publish-release.py

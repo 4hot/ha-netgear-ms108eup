@@ -1,0 +1,273 @@
+{
+  "title": "NETGEAR MS108EUP; GS108Tv3",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Выбор модели коммутатора",
+        "data": {
+          "model": "Модель"
+        }
+      },
+      "ms108eup": {
+        "title": "Подключение коммутатора",
+        "description": "Введите локальный адрес MS108EUP с прошивкой 1.0.2.9. Для HTTP укажите http:// в начале адреса. Для адреса без схемы используется HTTPS.",
+        "data": {
+          "host": "Адрес коммутатора",
+          "verify_ssl": "Проверять сертификат HTTPS",
+          "password": "Пароль коммутатора"
+        }
+      },
+      "gs108tv3": {
+        "title": "Подключение к GS108Tv3",
+        "description": "Укажите имя хоста или IP-адрес коммутатора и SNMPv2c community с правом чтения. Стандартный UDP-порт — 161.",
+        "data": {
+          "host": "Имя хоста или IP-адрес",
+          "port": "UDP-порт",
+          "community": "SNMPv2c community"
+        }
+      },
+      "reconfigure": {
+        "title": "Изменение подключения",
+        "description": "Измените адрес или проверку сертификата. Оставьте поле пароля пустым, чтобы сохранить текущий пароль.",
+        "data": {
+          "host": "Адрес коммутатора",
+          "verify_ssl": "Проверять сертификат HTTPS",
+          "password": "Пароль коммутатора"
+        }
+      },
+      "gs_reconfigure": {
+        "title": "Изменение подключения по SNMP",
+        "description": "Оставьте поле community пустым, чтобы сохранить текущее значение.",
+        "data": {
+          "host": "Имя хоста или IP-адрес",
+          "port": "UDP-порт",
+          "community": "SNMPv2c community"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Обновление пароля",
+        "description": "Введите действующий пароль от веб-интерфейса коммутатора.",
+        "data": {
+          "password": "Пароль коммутатора"
+        }
+      },
+      "gs_reauth_confirm": {
+        "title": "Обновление данных доступа SNMP",
+        "description": "Введите действующую SNMPv2c community с правом чтения для этого коммутатора.",
+        "data": {
+          "community": "SNMPv2c community"
+        }
+      }
+    },
+    "error": {
+      "invalid_host": "Введите имя хоста или адрес HTTP(S) без пути, имени пользователя и пароля.",
+      "cannot_connect": "Не удалось прочитать данные. Проверьте адрес, выбор HTTP или HTTPS и настройки сертификата.",
+      "invalid_auth": "Коммутатор отклонил пароль.",
+      "session_conflict": "Достигнут лимит сеансов. Закройте открытый сеанс веб-интерфейса или дождитесь его истечения и повторите попытку.",
+      "unsupported_device": "Интеграция поддерживает NETGEAR MS108EUP с прошивкой 1.0.2.9.",
+      "unsupported_data": "Не удалось распознать главную страницу. Проверьте модель, версию прошивки и язык веб-интерфейса.",
+      "invalid_snmp_host": "Введите имя хоста или IP-адрес. UDP-порт укажите в отдельном поле.",
+      "missing_community": "Введите SNMP community с правом чтения.",
+      "snmp_connection": "Не удалось получить ответ SNMP. Проверьте адрес, UDP-порт, community и доступ по SNMP из Home Assistant.",
+      "wrong_snmp_model": "Агент SNMP не подтвердил модель NETGEAR GS108Tv3.",
+      "snmp_data": "Коммутатор вернул таблицу интерфейсов SNMP в неизвестном формате."
+    },
+    "abort": {
+      "already_configured": "Этот коммутатор уже добавлен.",
+      "already_in_progress": "Этот коммутатор уже настраивается.",
+      "reauth_successful": "Данные доступа к коммутатору обновлены.",
+      "reconfigure_successful": "Подключение к коммутатору настроено.",
+      "wrong_device": "По этому адресу отвечает другой коммутатор."
+    }
+  },
+  "entity": {
+    "switch": {
+      "switch_port_leds": {
+        "name": "Индикаторы портов"
+      },
+      "switch_power_led": {
+        "name": "Индикатор питания"
+      }
+    },
+    "sensor": {
+      "device_firmware": {
+        "name": "Версия прошивки"
+      },
+      "switch_links_up": {
+        "name": "Портов с соединением"
+      },
+      "switch_rx_mbit_s": {
+        "name": "Суммарная скорость приёма"
+      },
+      "switch_tx_mbit_s": {
+        "name": "Суммарная скорость передачи"
+      },
+      "switch_poe_power_w": {
+        "name": "Суммарная мощность PoE"
+      },
+      "switch_uptime_s": {
+        "name": "Время работы"
+      },
+      "read_dashboard": {
+        "name": "Чтение состояний портов",
+        "state": {
+          "accepted": "Успешно",
+          "invalid": "Неизвестный формат страницы",
+          "no_response": "Нет ответа",
+          "unsupported": "Не поддерживается"
+        }
+      },
+      "read_counters": {
+        "name": "Чтение счётчиков трафика",
+        "state": {
+          "accepted": "Успешно",
+          "invalid": "Неизвестный формат страницы",
+          "no_response": "Нет ответа",
+          "unsupported": "Не поддерживается"
+        }
+      },
+      "read_poe_config": {
+        "name": "Чтение настроек PoE",
+        "state": {
+          "accepted": "Успешно",
+          "invalid": "Неизвестный формат страницы",
+          "no_response": "Нет ответа",
+          "unsupported": "Не поддерживается"
+        }
+      },
+      "read_poe_status": {
+        "name": "Чтение показателей PoE",
+        "state": {
+          "accepted": "Успешно",
+          "invalid": "Неизвестный формат страницы",
+          "no_response": "Нет ответа",
+          "unsupported": "Не поддерживается"
+        }
+      },
+      "port_speed_mbit_s": {
+        "name": "Порт {port} · Скорость соединения"
+      },
+      "port_duplex": {
+        "name": "Порт {port} · Дуплексный режим",
+        "state": {
+          "full": "Полный дуплекс",
+          "half": "Полудуплекс"
+        }
+      },
+      "port_configured_speed": {
+        "name": "Порт {port} · Заданная скорость"
+      },
+      "port_ingress_limit": {
+        "name": "Порт {port} · Ограничение скорости приёма"
+      },
+      "port_egress_limit": {
+        "name": "Порт {port} · Ограничение скорости передачи"
+      },
+      "port_rx_bytes": {
+        "name": "Порт {port} · Принято байт"
+      },
+      "port_tx_bytes": {
+        "name": "Порт {port} · Передано байт"
+      },
+      "port_crc_packets": {
+        "name": "Порт {port} · Ошибки CRC"
+      },
+      "port_rx_mbit_s": {
+        "name": "Порт {port} · Скорость приёма"
+      },
+      "port_tx_mbit_s": {
+        "name": "Порт {port} · Скорость передачи"
+      },
+      "port_crc_delta": {
+        "name": "Порт {port} · Ошибки CRC с прошлого опроса"
+      },
+      "port_poe_delivery": {
+        "name": "Порт {port} · Состояние питания PoE",
+        "state": {
+          "delivering": "Питание подаётся",
+          "searching": "Поиск потребителя"
+        }
+      },
+      "port_poe_power_w": {
+        "name": "Порт {port} · Мощность PoE"
+      },
+      "port_poe_voltage_v": {
+        "name": "Порт {port} · Напряжение PoE"
+      },
+      "port_poe_current_a": {
+        "name": "Порт {port} · Ток PoE"
+      },
+      "port_poe_temperature_c": {
+        "name": "Порт {port} · Температура PoE"
+      },
+      "port_poe_fault": {
+        "name": "Порт {port} · Ошибка PoE",
+        "state": {
+          "none": "Нет ошибок",
+          "mps_absent": "Отсутствует сигнал удержания питания",
+          "short": "Короткое замыкание",
+          "overload": "Перегрузка",
+          "power_denied": "Отказ в подаче питания",
+          "startup_failure": "Ошибка запуска",
+          "over_voltage": "Повышенное напряжение",
+          "under_voltage": "Пониженное напряжение",
+          "thermal_shutdown": "Отключение из-за перегрева"
+        }
+      },
+      "port_poe_class": {
+        "name": "Порт {port} · Класс PoE"
+      },
+      "port_poe_mode": {
+        "name": "Порт {port} · Режим PoE"
+      },
+      "port_poe_priority": {
+        "name": "Порт {port} · Приоритет PoE",
+        "state": {
+          "low": "Низкий",
+          "high": "Высокий",
+          "critical": "Критический"
+        }
+      },
+      "port_poe_limit_type": {
+        "name": "Порт {port} · Режим ограничения мощности PoE",
+        "state": {
+          "none": "Без ограничения",
+          "class": "По классу устройства",
+          "user": "Задан вручную"
+        }
+      },
+      "port_poe_limit_w": {
+        "name": "Порт {port} · Предел мощности PoE"
+      },
+      "port_poe_detection": {
+        "name": "Порт {port} · Метод обнаружения PoE"
+      }
+    },
+    "binary_sensor": {
+      "port_link": {
+        "name": "Порт {port} · Соединение"
+      },
+      "port_poe_admin": {
+        "name": "Порт {port} · PoE разрешён"
+      },
+      "port_flow_control": {
+        "name": "Порт {port} · Управление потоком"
+      },
+      "port_poe_long_detection": {
+        "name": "Порт {port} · Длительное обнаружение PoE"
+      },
+      "switch_uninterrupted_poe": {
+        "name": "Бесперебойное питание PoE"
+      },
+      "switch_dhcp": {
+        "name": "DHCP включён"
+      },
+      "switch_port_leds": {
+        "name": "Индикаторы портов включены"
+      },
+      "switch_power_led": {
+        "name": "Индикатор питания включён"
+      }
+    }
+  }
+}

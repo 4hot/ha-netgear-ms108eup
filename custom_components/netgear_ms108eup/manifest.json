@@ -1,0 +1,16 @@
+{
+  "domain": "netgear_ms108eup",
+  "name": "NETGEAR MS108EUP; GS108Tv3",
+  "after_dependencies": [
+    "snmp"
+  ],
+  "codeowners": [
+    "@4hot"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/4hot/ha-netgear-ms108eup",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/4hot/ha-netgear-ms108eup/issues",
+  "version": "0.5.1"
+}
